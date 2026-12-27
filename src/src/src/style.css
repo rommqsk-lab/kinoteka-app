@@ -1,0 +1,296 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.header {
+  height: 72px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #09090b;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff304f;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.fav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #29292f;
+  border-radius: 30px;
+  padding: 10px 15px;
+  background: #151519;
+  color: white;
+}
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+  background:
+    linear-gradient(90deg, #09090b 5%, rgba(9,9,11,.91) 40%, rgba(9,9,11,.2)),
+    linear-gradient(0deg, #09090b, transparent 50%),
+    url('https://image.tmdb.org/t/p/original/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg') center/cover;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.eyebrow {
+  color: #ff405d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  margin: 18px 0;
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.04;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #ff405d;
+}
+
+.hero p {
+  color: #b4b4bd;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hero-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 27px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff304f;
+  color: white;
+  font-weight: 800;
+}
+
+.catalog {
+  max-width: 1250px;
+  margin: auto;
+  padding: 45px 6%;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  margin: 8px 0 0;
+  font-size: 29px;
+}
+
+.count, .meta {
+  color: #858590;
+  font-size: 13px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 500px;
+  padding: 14px 17px;
+  border: 1px solid #303038;
+  border-radius: 10px;
+  background: #151519;
+  color: #aaa;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.genres {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 22px 0;
+}
+
+.genre {
+  flex-shrink: 0;
+  padding: 10px 17px;
+  border: 1px solid #303038;
+  border-radius: 25px;
+  background: #151519;
+  color: #aaa;
+}
+
+.genre.active {
+  border-color: #ff304f;
+  background: #ff304f;
+  color: white;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 18px;
+}
+
+.movie {
+  min-width: 0;
+}
+
+.poster {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  background: #202027;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s;
+}
+
+.movie:hover .poster img {
+  transform: scale(1.05);
+}
+
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.7);
+}
+
+.rating {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: rgba(0,0,0,.8);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.movie-info h3 {
+  margin: 12px 0 5px;
+  font-size: 16px;
+}
+
+.movie-info p {
+  color: #9999a3;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.empty {
+  padding: 50px;
+  text-align: center;
+  color: #888;
+}
+
+footer {
+  padding: 35px;
+  border-top: 1px solid #24242a;
+  color: #777;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 800px) {
+  .movies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .header {
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .hero {
+    min-height: 350px;
+    padding: 45px 6%;
+  }
+
+  .catalog {
+    padding: 35px 5%;
+  }
+
+  .movies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .section-title h2 {
+    font-size: 23px;
+  }
+
+  .movie-info p {
+    font-size: 11px;
+  }
+}
