@@ -1,1 +1,1 @@
-# kinoteka-app.
+# kinoteka-app
